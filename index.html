@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Tale of Two Cities | Peterborough vs Calgary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Swap these three image URLs for your own photos */
+:root{
+  --img-hero:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJVvrqc1MrWMiU01O4CXp4fuSQBO54fVXANLgOTCE18A&s=10");
+  --img-pb:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbxzSEgeF4WARj_Lu9Ow49TgQqClyabi7-PvX_pWhzDQ&s=10");
+--img-pb1:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuiWZuGkJHivRlYTcAazwHOUDdq9btEN-0TB9CSspuFQ&s=10");
+--img-pb2:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDPxM6eLUugjUoZpzMySxlhG5vKNi8EREIfU-_lDXiDg&s=10");
+--img-pb3:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS49R3G9lFRQs3ONTFqqeuLcW9o0NumyMrqK0FSOPXnw&s=10");
+  --img-cal:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu_F-JJZBVVUL4wnPgSBPFZjkcx4dTw5oYiH3eYMbuIg&s=10");
+  --img-cal4:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKmqlWzB4h3yJUfO5gF9-Odfg01dulheXL-wUMmhSD8w&s=10");
+--img-cal1:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW9e-l-tF3dR3kTWeSen1ZfSh02WtPiAU43D7rW-aJwA&s=10");
+--img-cal2:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmsYF3BER4L5VWbVp9HXsHCCaQiJTQYZbjfvhFBy-2Hw&s=10");
+--img-cal3:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT86o_reeB6uLxE6Qhr6rqIjGJ4dIlWsDM8f92JdXxH_w&s=10");
+  --ink:#0e1b2c;--navy:#10284a;--pb:#1f8a70;--cal:#e4572e;--sky:#3aa0d5;--bg:#f4f6f8;--card:#fff;--mute:#5d6b7c;--line:#e2e7ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;font:16px/1.7 Manrope,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 1em}
+section{padding:80px 5%;scroll-margin-top:70px}
+.lead{max-width:760px;color:var(--mute);font-size:18px;margin-bottom:36px}
+.pb{color:var(--pb)}.cal{color:var(--cal)}
+
+/* Nav */
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:14px 5%;background:#10284af2;backdrop-filter:blur(8px);color:#fff}
+.logo{font:700 20px Fraunces,serif}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:6px 14px;border-radius:30px;color:#dbe7f3;font-size:14px;font-weight:500;text-decoration:none;transition:.2s}
+nav a:hover{background:#ffffff22;color:#fff}
+
+/* Slider */
+.slider{position:relative;overflow:hidden;border-radius:22px;background:var(--navy)}
+.track{display:flex;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.slide{flex:0 0 100%;min-height:var(--h,420px);display:flex;flex-direction:column;justify-content:flex-end;padding:44px;color:#fff;background:var(--navy) center/cover}
+.slide.i-hero{background-image:var(--img-hero)}
+.slide.i-pb{background-image:var(--img-pb)}
+.slide.i-cal{background-image:var(--img-cal)}
+.slide.g-pb{background-image:var(--img-pb)}
+.slide.g-pb1{background-image:var(--img-pb1)}
+.slide.g-pb2{background-image:var(--img-pb2)}
+.slide.g-pb3{background-image:var(--img-pb3)}
+.slide.g-cal{background-image:var(--img-cal)}
+.slide.g-cal4{background-image:var(--img-cal4)}
+.slide.g-cal1{background-image:var(--img-cal1)}
+.slide.g-cal2{background-image:var(--img-cal2)}
+.slide.g-cal3{background-image:var(--img-cal3)}
+.slide.g-navy{background-image:var(--img-cal)}
+.slide h3,.slide h1{color:#fff}
+.slide p{max-width:680px;margin:0}
+.kicker{display:inline-block;width:max-content;margin-bottom:12px;padding:5px 14px;border-radius:30px;background:#00072D;font-size:13px;font-weight:700}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:50%;background:#ffffffd9;color:var(--navy);font-size:20px;cursor:pointer;transition:.2s}
+.arrow:hover{background:#fff;scale:1.08}
+.prev{left:16px}.next{right:16px}
+.dots{position:absolute;bottom:16px;right:24px;display:flex;gap:7px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:#ffffff80;cursor:pointer;transition:.3s}
+.dots button.on{width:26px;background:#fff}
+
+/* Hero */
+.hero{padding:30px 5% 0}
+.hero .slide{--h:560px;padding:70px 6%;justify-content:center}
+.hero h1{font-size:clamp(38px,6vw,72px);max-width:860px;margin-bottom:18px}
+.hero p{font-size:19px}
+.btn{display:inline-block;width:max-content;margin-top:24px;padding:13px 26px;border-radius:40px;background:#fff;color:var(--navy);font-weight:800;text-decoration:none}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;padding:30px 5% 0}
+.stat{padding:24px;border-radius:18px;background:var(--card);box-shadow:0 6px 24px #10284a12}
+.stat b{display:block;font:700 40px Fraunces,serif}
+.stat span{color:var(--mute);font-size:14px}
+
+/* Cards / city blocks */
+.city{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.city .slider{--h:440px}
+.facts{display:grid;gap:14px}
+.fact{padding:20px 22px;border-radius:16px;background:var(--card);border-left:5px solid var(--c);box-shadow:0 6px 24px #10284a10}
+.fact h3{font-size:18px}.fact p{margin:0;color:var(--mute);font-size:15px}
+.alt{background:#fff}
+.note{margin-top:26px;padding:20px 24px;border-radius:16px;background:var(--c-bg,#e6f4f0);border-left:5px solid var(--c,var(--pb))}
+
+/* Charts */
+.panel{padding:30px;border-radius:22px;background:var(--card);box-shadow:0 6px 24px #10284a12;margin-bottom:24px}
+.stack{display:flex;height:46px;margin:10px 0 6px;border-radius:12px;overflow:hidden;font-size:13px;font-weight:800;color:#fff}
+.stack i{display:flex;align-items:center;justify-content:center;font-style:normal;width:0;transition:width 1.2s ease}
+.in .stack i{width:var(--w)}
+.stack .a{background:#8aa4bd}.stack .b{background:var(--sky)}.stack .c{background:var(--navy)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend u{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;text-decoration:none}
+.row{display:grid;grid-template-columns:130px 1fr 60px;gap:12px;align-items:center;margin:12px 0}
+.bg{height:14px;border-radius:14px;background:var(--line);overflow:hidden}
+.bar{height:100%;width:0;border-radius:14px;transition:width 1.2s ease}
+.in .bar{width:var(--w)}
+.tw{overflow-x:auto}
+table{width:100%;min-width:520px;border-collapse:collapse}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:700}
+th.p,td.p{color:var(--pb);font-weight:700}th.c,td.c{color:var(--cal);font-weight:700}
+tr.grp td{padding-top:24px;font:700 13px Manrope;color:var(--mute);background:var(--bg)}
+tbody tr:hover td{background:#f4f9fb}
+
+/* Tabs */
+.tabs{display:inline-flex;gap:6px;margin-bottom:26px;padding:6px;border-radius:40px;background:#fff;box-shadow:0 4px 16px #10284a14}
+.tabs button{padding:11px 24px;border:0;border-radius:30px;background:none;font:700 15px Manrope;color:var(--mute);cursor:pointer;transition:.25s}
+.tabs button.on{background:var(--c);color:#fff}
+.pane{display:none;grid-template-columns:1fr 1fr;gap:20px}
+.pane.on{display:grid;animation:fade .5s}
+@keyframes fade{from{opacity:0;translate:0 12px}}
+.pane .panel{margin:0}
+.pane ul{margin:0;padding-left:20px}
+.pane li{margin-bottom:8px}
+.pane h4{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--c)}
+.vs{width:100%;min-width:480px}
+
+footer{padding:50px 5%;background:var(--ink);color:#c5d2e0}
+footer h2{color:#fff;font-size:28px}
+footer a{color:#8bd0e6}
+.refs{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.refs a{padding:9px 18px;border-radius:30px;border:1px solid #ffffff33;text-decoration:none;font-size:14px;transition:.2s}
+.refs a:hover{background:#ffffff1f}
+
+.rv {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+  transition: none !important;
+}
+.rv.in{opacity:1;translate:0}
+@media(max-width:820px){
+  .city,.pane{grid-template-columns:1fr}
+  .slide{padding:26px}.hero .slide{--h:520px}
+  section{padding:56px 6%}
+  .row{grid-template-columns:100px 1fr 50px;font-size:13px}
+  .arrow{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">A Tale of Two Cities</div>
+  <nav>
+    <a href="#peterborough">Peterborough</a><a href="#calgary">Calgary</a>
+    <a href="#data">Demographics</a><a href="#policy">Policy 2036</a><a href="#refs">Sources</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="slider" data-auto="5500">
+    <div class="track">
+      <div class="slide i-hero">
+        <span class="kicker">Geography • Canada • Urban Development</span>
+        <h1>Two Cities. Two Different Generations.</h1>
+        <p>How do geography, economic opportunities, migration and history shape the age structure and future needs of Canadian cities?</p>
+        <a class="btn" href="#peterborough">Explore the cities</a>
+      </div>
+      <div class="slide i-pb">
+        <span class="kicker">Ontario</span>
+        <h1>Peterborough</h1>
+        <p>An established regional city on the Otonabee River with an older age profile: about 1 in 4 residents is 65+.</p>
+      </div>
+      <div class="slide i-cal">
+        <span class="kicker">Alberta</span>
+        <h1>Calgary</h1>
+        <p>A fast-growing metropolis at the edge of the Rockies with a younger, working-age population and a median age near 38.</p>
+      </div>
+    </div>
+    <button class="arrow prev" aria-label="Previous">‹</button><button class="arrow next" aria-label="Next">›</button>
+    <div class="dots"></div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat rv"><b class="pb">25%</b><span>of Peterborough is aged 65+</span></div>
+  <div class="stat rv"><b class="cal">13%</b><span>of Calgary is aged 65+</span></div>
+  <div class="stat rv"><b class="pb">128K</b><span>Peterborough population (2021)</span></div>
+  <div class="stat rv"><b class="cal">1.48M</b><span>Calgary population (2021)</span></div>
+</div>
+
+<section>
+  <h2>Our research question</h2>
+  <p class="lead">Why does Peterborough have a comparatively older population, while Calgary has a younger profile? How should each municipality plan for its changing population over the next decade?</p>
+  <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="fact" style="--c:var(--pb)"><h3>Peterborough's challenge</h3><p>Seniors, accessible transportation, appropriate housing and growing demand for health and community services.</p></div>
+    <div class="fact" style="--c:var(--cal)"><h3>Calgary's challenge</h3><p>A large working-age population, families, newcomers, housing affordability and expanding infrastructure.</p></div>
+  </div>
+</section>
+
+<section id="peterborough" class="alt">
+  <h2>Peterborough, <span class="pb">Ontario</span></h2>
+  <p class="lead">An established regional city with an older age profile.</p>
+  <div class="city">
+    <div class="slider" data-auto="6500">
+      <div class="track">
+        <div class="slide g-pb"><span class="kicker">City overview</span><h3>Gateway to the Kawarthas</h3><p>Southern Ontario, northeast of Toronto, serving as a regional centre for smaller surrounding communities.</p></div>
+        <div class="slide g-pb1"><span class="kicker">Site</span><h3>Rivers and lakes</h3><p>Built beside the Otonabee River and the Trent-Severn Waterway. Waterways and rolling landscape shape recreation, tourism, settlement and transport.</p></div>
+        <div class="slide g-pb2"><span class="kicker">Situation</span><h3>Regionally connected</h3><p>Linked to the GTA by Highways 115 and 7. Supports services, education, manufacturing and tourism, but without the highway and air links of a major metropolis.</p></div>
+        <div class="slide g-pb3"><span class="kicker">Economy</span><h3>Care, learning and making</h3><p>Healthcare, education, manufacturing, retail, public administration and tourism. Trent University and Fleming College add jobs, and healthcare matters more as the population ages.</p></div>
+      </div>
+      <button class="arrow prev" aria-label="Previous">‹</button><button class="arrow next" aria-label="Next">›</button>
+      <div class="dots"></div>
+    </div>
+    <div class="facts">
+      <div class="fact" style="--c:var(--pb)"><h3>Livability</h3><p>Rivers and lakes drive recreation and tourism. But limited transit and car reliance make travel harder for residents who cannot drive, including some older adults.</p></div>
+      <div class="fact" style="--c:var(--pb)"><h3>Demographic pattern</h3><p>An established population, some retirees moving to smaller communities, and regional healthcare and services all contribute to the older age structure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calgary">
+  <h2>Calgary, <span class="cal">Alberta</span></h2>
+  <p class="lead">A rapidly growing metropolitan city with a younger age profile.</p>
+  <div class="city">
+    <div class="facts">
+      <div class="fact" style="--c:var(--cal)"><h3>Livability</h3><p>The Rockies support outdoor tourism, while the airport and highways attract businesses and workers. Rapid growth strains housing, transport, schools and infrastructure.</p></div>
+      <div class="fact" style="--c:var(--cal)"><h3>Demographic pattern</h3><p>Jobs, interprovincial migration, immigration and family settlement grow the working-age population and the demand for housing and infrastructure.</p></div>
+    </div>
+    <div class="slider" data-auto="6500">
+      <div class="track">
+        <div class="slide g-cal4"><span class="kicker">City overview</span><h3>Gateway to the West</h3><p>Southern Alberta near the Rocky Mountain foothills, one of Canada's major urban centres and an economic hub of Western Canada.</p></div>
+        <div class="slide g-cal1"><span class="kicker">Site</span><h3>Where two rivers meet</h3><p>Near the meeting of the Bow and Elbow Rivers on the western edge of the Prairies. The mountains aid tourism, while river flood risk shapes land use and infrastructure.</p></div>
+        <div class="slide g-cal2"><span class="kicker">Situation</span><h3>Connected nationally</h3><p>Major highways, Calgary International Airport and national networks support trade, business travel, energy operations and global markets.</p></div>
+        <div class="slide g-cal3"><span class="kicker">Economy</span><h3>Energy and beyond</h3><p>Energy, engineering, finance, technology, professional services and logistics. Energy remains important, but the economy has diversified, drawing working-age adults and families.</p></div>
+      </div>
+      <button class="arrow prev" aria-label="Previous">‹</button><button class="arrow next" aria-label="Next">›</button>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="data" class="alt">
+  <h2>Demographic comparison</h2>
+  <p class="lead">2021 Census figures side by side.</p>
+
+  <div class="panel rv">
+    <h3>Age structure</h3>
+    <p class="pb" style="margin:14px 0 0;font-weight:800">Peterborough</p>
+    <div class="stack"><i class="a" style="--w:14.7%">14.7%</i><i class="b" style="--w:60%">60%</i><i class="c" style="--w:25%">25%</i></div>
+    <p class="cal" style="margin:18px 0 0;font-weight:800">Calgary</p>
+    <div class="stack"><i class="a" style="--w:19%">19%</i><i class="b" style="--w:68%">68%</i><i class="c" style="--w:13%">13%</i></div>
+    <div class="legend"><span><u style="background:#8aa4bd"></u>Aged 0–14</span><span><u style="background:var(--sky)"></u>Aged 15–64</span><span><u style="background:var(--navy)"></u>Aged 65+</span></div>
+  </div>
+
+  <div class="panel rv">
+    <h3>Population size</h3>
+    <div class="row"><span>Peterborough</span><div class="bg"><div class="bar" style="--w:8.7%;background:var(--pb)"></div></div><b>128K</b></div>
+    <div class="row"><span>Calgary</span><div class="bg"><div class="bar" style="--w:100%;background:var(--cal)"></div></div><b>1.5M</b></div>
+    <p style="margin:14px 0 0;font-size:13px;color:var(--mute)">Bar lengths are proportional.</p>
+  </div>
+
+  <div class="panel rv">
+    <div class="tw"><table>
+      <thead><tr><th>Indicator</th><th class="p">Peterborough</th><th class="c">Calgary</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="3">AGE AND DEPENDENCY</td></tr>
+        <tr><td>Population (2021)</td><td>128,624</td><td>1,481,806</td></tr>
+        <tr><td>Median age</td><td>Approx. 45</td><td>Approx. 38</td></tr>
+        <tr><td>Dependency ratio*</td><td>≈ 66</td><td>≈ 47</td></tr>
+        <tr class="grp"><td colspan="3">PEOPLE AND CULTURE</td></tr>
+        <tr><td>Top mother tongues</td><td>English, French, Chinese</td><td>English, Punjabi, Tagalog</td></tr>
+        <tr><td>Immigrant population</td><td>9%</td><td>33%</td></tr>
+        <tr><td>Indigenous identity</td><td>5%</td><td>3%</td></tr>
+        <tr class="grp"><td colspan="3">ECONOMY</td></tr>
+        <tr><td>Median household income</td><td>$71,000</td><td>$100,000</td></tr>
+        <tr><td>Unemployment rate</td><td>7.1%</td><td>6.9%</td></tr>
+        <tr><td>Major industries</td><td>Healthcare, education, manufacturing, retail, tourism</td><td>Energy, finance, technology, engineering, logistics</td></tr>
+        <tr class="grp"><td colspan="3">HOUSING</td></tr>
+        <tr><td>Housing types</td><td>Detached, apartments, townhouses, rentals</td><td>Detached, apartments, condos, townhouses, rentals</td></tr>
+        <tr><td>Housing pressure</td><td>Rental affordability, accessible housing</td><td>Rapid growth, supply and affordability</td></tr>
+        <tr><td>Housing cost data</td><td>$500,000</td><td>$627,000</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin:16px 0 0;font-size:13px;color:var(--mute)">*(Aged 0–14 + aged 65+) ÷ aged 15–64 × 100. A higher ratio means more potential demand for support from the working-age population.</p>
+  </div>
+
+  <div class="note rv"><b>Analysis:</b> Peterborough's higher senior share means more demand for accessible housing, healthcare and age-friendly transport. Calgary's younger profile drives demand for family housing, childcare, schools, transit and jobs. Both cities still need services for every age group.</div>
+  <div class="note rv" style="--c:var(--cal);--c-bg:#fdeee9"><b>Housing:</b> Both cities offer similar housing types, but face different problems. Peterborough struggles with rental affordability and suitable housing for people with accessibility needs. Calgary's rapid growth pressures supply and affordability, so it must also expand its housing supply.</div>
+</section>
+
+<section id="policy">
+  <h2>Municipal policy: the next 10 years</h2>
+  <p class="lead">Two different demographic challenges need two different responses. These are proposed policies for 2026–2036, not existing municipal programs.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="on" data-t="p" style="--c:var(--pb)">Peterborough</button>
+    <button data-t="c" style="--c:var(--cal)">Calgary</button>
+  </div>
+
+  <div class="pane on" id="p" style="--c:var(--pb)">
+    <div class="panel">
+      <h3>Age-Friendly Neighbourhoods Plan</h3>
+      <h4>DEMOGRAPHIC CHALLENGE</h4>
+      <p>A high senior population raises the importance of accessible housing, reliable transport, healthcare access and independence. A shortage of suitable housing can push residents out of familiar neighbourhoods.</p>
+      <h4>TRADE-OFFS AND STAKEHOLDERS</h4>
+      <p>Construction and transit need municipal funding. Some residents may oppose density or parking changes, and developers may worry about costs. The city should consult seniors, residents, healthcare providers, transit agencies and housing organizations.</p>
+      <h4>PETERBOROUGH IN 2036</h4>
+      <p>More accessible housing, safer walking routes and stronger links to healthcare let older adults stay independent longer, and may attract retirees. Better public spaces and transport also benefit families and younger residents.</p>
+    </div>
+    <div class="panel">
+      <h4>SPATIAL SOLUTION</h4>
+      <ul>
+        <li>Build accessible apartments and smaller homes near healthcare, shops and transit.</li>
+        <li>Improve sidewalks, crossings, lighting and benches along key routes.</li>
+        <li>Expand accessible transit and community shuttles to medical services.</li>
+        <li>Convert underused public buildings into community hubs for social programs, digital support and recreation.</li>
+        <li>Encourage mixed-age housing so seniors stay connected to families and students.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pane" id="c" style="--c:var(--cal)">
+    <div class="panel">
+      <h3>Growing Communities and Housing Access Plan</h3>
+      <h4>DEMOGRAPHIC CHALLENGE</h4>
+      <p>A large, growing population strains housing, transit, schools, childcare and infrastructure. If supply doesn't keep pace, affordability and congestion may worsen.</p>
+      <h4>TRADE-OFFS AND STAKEHOLDERS</h4>
+      <p>Infrastructure is expensive and raises short-term spending. Density may concern residents who prefer low-density areas, and construction affects green space and traffic. The city should consult residents, builders, employers, newcomers, transit users and environmental groups.</p>
+      <h4>CALGARY IN 2036</h4>
+      <p>More attainable housing, better-connected neighbourhoods and improved transit. Families and newcomers gain access to schools, jobs, childcare and recreation, with growth guided by coordinated planning.</p>
+    </div>
+    <div class="panel">
+      <h4>SPATIAL SOLUTION</h4>
+      <ul>
+        <li>Build more mixed-income housing near existing and planned transit corridors.</li>
+        <li>Support apartments, townhouses and family-sized units near schools and services.</li>
+        <li>Expand transit between new neighbourhoods, employment centres and facilities.</li>
+        <li>Reserve land for schools, parks, childcare and recreation before neighbourhoods fill.</li>
+        <li>Fund job training and newcomer employment programs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel rv" style="margin-top:30px">
+    <h3>Comparing the proposals</h3>
+    <div class="tw"><table class="vs">
+      <thead><tr><th></th><th class="p">Peterborough</th><th class="c">Calgary</th></tr></thead>
+      <tbody>
+        <tr><td>Main challenge</td><td>Ageing population</td><td>Rapid population growth</td></tr>
+        <tr><td>Main priority</td><td>Accessibility and senior services</td><td>Housing and infrastructure capacity</td></tr>
+        <tr><td>Spatial strategy</td><td>Age-friendly mixed-use neighbourhoods</td><td>Transit-oriented mixed-income communities</td></tr>
+        <tr><td>Expected benefit</td><td>Greater independence and inclusion</td><td>More affordable, connected growth</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Final conclusion</h2>
+  <p class="lead">Population statistics reveal more than the size of a city. They help explain what services and infrastructure a community will need.</p>
+  <p style="max-width:820px">Peterborough must prepare for a comparatively older population, while Calgary must manage the demands of a larger, growing and younger one. There is no single solution for every Canadian city: good planning responds to local geography, demographics, economic opportunities and residents' needs. By investing in accessible communities in Peterborough and well-planned growth in Calgary, both cities can improve livability over the next decade.</p>
+</section>
+
+<footer id="refs">
+  <h2>A Tale of Two Cities</h2>
+  <p>Peterborough, Ontario | Calgary, Alberta • Geography • Demographics • Municipal Policy • Urban Futures</p>
+  <p style="margin-top:22px">Sources used to verify the demographic figures:</p>
+  <div class="refs">
+    <a href="https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm?Lang=E" target="_blank" rel="noopener">Statistics Canada Census Profile ↗</a>
+    <a href="https://www.statcan.gc.ca/en/subjects-start/population_and_demography" target="_blank" rel="noopener">StatCan Population and Demography ↗</a>
+    <a href="https://www.peterborough.ca/" target="_blank" rel="noopener">City of Peterborough ↗</a>
+    <a href="https://www.calgary.ca/" target="_blank" rel="noopener">City of Calgary ↗</a>
+    <a href="https://www.cmhc-schl.gc.ca/" target="_blank" rel="noopener">CMHC ↗</a>
+  </div>
+</footer>
+<script>
+// Sliders: arrows, dots, swipe, autoplay
+document.querySelectorAll('.slider').forEach(s=>{
+  const t=s.querySelector('.track'),n=t.children.length,d=s.querySelector('.dots');
+  let i=0,x0=null,timer;
+  for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));b.onclick=()=>go(k);d.append(b)}
+  function go(k){i=(k+n)%n;t.style.transform='translateX(-'+i*100+'%)';[...d.children].forEach((b,j)=>b.classList.toggle('on',j==i));play()}
+  function play(){clearInterval(timer);if(+s.dataset.auto)timer=setInterval(()=>go(i+1),+s.dataset.auto)}
+  s.querySelector('.prev').onclick=()=>go(i-1);
+  s.querySelector('.next').onclick=()=>go(i+1);
+  s.onpointerdown=e=>x0=e.clientX;
+  s.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)go(i+(e.clientX<x0?1:-1));x0=null};
+  s.onmouseenter=()=>clearInterval(timer);s.onmouseleave=play;
+  go(0);
+});
+// Tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(o=>o.classList.toggle('on',o==b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==b.dataset.t));
+});
+// Reveal on scroll
+//const io=new //IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0});
+//document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
