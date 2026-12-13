@@ -4,16 +4,16 @@
    ========================================================= */
 
 :root {
-  --img-hero: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJVvrqc1MrWMiU01O4CXp4fuSQBO54fVXANLgOTCE18A&s=10");
-  --img-pb: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbxzSEgeF4WARj_Lu9Ow49TgQqClyabi7-PvX_pWhzDQ&s=10");
-  --img-pb1: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuiWZuGkJHivRlYTcAazwHOUDdq9btEN-0TB9CSspuFQ&s=10");
-  --img-pb2: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDPxM6eLUugjUoZpzMySxlhG5vKNi8EREIfU-_lDXiDg&s=10");
-  --img-pb3: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS49R3G9lFRQs3ONTFqqeuLcW9o0NumyMrqK0FSOPXnw&s=10");
-  --img-cal: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu_F-JJZBVVUL4wnPgSBPFZjkcx4dTw5oYiH3eYMbuIg&s=10");
-  --img-cal4: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKmqlWzB4h3yJUfO5gF9-Odfg01dulheXL-wUMmhSD8w&s=10");
-  --img-cal1: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW9e-l-tF3dR3kTWeSen1ZfSh02WtPiAU43D7rW-aJwA&s=10");
-  --img-cal2: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmsYF3BER4L5VWbVp9HXsHCCaQiJTQYZbjfvhFBy-2Hw&s=10");
-  --img-cal3: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT86o_reeB6uLxE6Qhr6rqIjGJ4dIlWsDM8f92JdXxH_w&s=10");
+  --img-hero: url("../images/img-hero.jpg");
+  --img-pb: url("../images/img-pb.jpg");
+  --img-pb1: url("../images/img-pb1.jpg");
+  --img-pb2: url("../images/img-pb2.jpg");
+  --img-pb3: url("../images/img-pb3.jpg");
+  --img-cal: url("../images/img-cal.jpg");
+  --img-cal4: url("../images/img-cal4.jpg");
+  --img-cal1: url("../images/img-cal1.jpg");
+  --img-cal2: url("../images/img-cal2.jpg");
+  --img-cal3: url("../images/img-cal3.jpg");
 
   --ink: #0e1b2c;
   --navy: #10284a;
